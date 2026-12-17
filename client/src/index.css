@@ -48,13 +48,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a {
+a:not(.btn) {
   color: var(--primary);
   text-decoration: none;
   transition: color 0.18s var(--ease-out);
 }
 
-a:hover {
+a:not(.btn):hover {
   color: var(--primary-hover);
   text-decoration: underline;
 }
@@ -363,6 +363,7 @@ a:hover {
 
 .btn-primary:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--primary-hover) 0%, #1d4ed8 100%);
+  color: #fff;
   box-shadow: 0 6px 18px rgba(79, 70, 229, 0.36);
 }
 
@@ -374,6 +375,7 @@ a:hover {
 
 .btn-success:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--success) 0%, var(--success-hover) 100%);
+  color: #fff;
   box-shadow: 0 6px 18px rgba(5, 150, 105, 0.34);
 }
 
@@ -386,6 +388,7 @@ a:hover {
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--surface-muted);
+  color: var(--text);
   border-color: var(--border-strong);
 }
 
@@ -397,6 +400,7 @@ a:hover {
 
 .btn-danger:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--danger) 0%, var(--danger-hover) 100%);
+  color: #fff;
 }
 
 .btn-outline-danger {
