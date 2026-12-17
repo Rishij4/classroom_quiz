@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { warmUpServer } from './api/axios.js';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
@@ -14,6 +16,10 @@ import RegisterPage from './pages/teacher/RegisterPage.jsx';
 import ResultsPage from './pages/teacher/ResultsPage.jsx';
 
 export default function App() {
+  useEffect(() => {
+    warmUpServer();
+  }, []);
+
   return (
     <BrowserRouter>
       <AuthProvider>
