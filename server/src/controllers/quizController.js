@@ -291,20 +291,35 @@ export async function deleteQuiz(req, res, next) {
       );
     }
 
-    const sessions = await Session.find({ quiz: quiz._id }).select('_id');
+    const [sessions, questions] = await Promise.all([
+      Session.find({ quiz: quiz._id }).select('_id'),
+      Question.find({ quiz: quiz._id }).select('_id'),
+    ]);
     const sessionIds = sessions.map((s) => s._id);
+    const questionIds = questions.map((q) => q._id);
+
+    const answerConditions = [];
+    if (sessionIds.length > 0) answerConditions.push({ session: { $in: sessionIds } });
+    if (questionIds.length > 0) answerConditions.push({ question: { $in: questionIds } });
+
+    const resultConditions = [{ quiz: quiz._id }];
+    if (sessionIds.length > 0) resultConditions.push({ session: { $in: sessionIds } });
 
     await Promise.all([
-      sessionIds.length > 0 ? Answer.deleteMany({ session: { $in: sessionIds } }) : Promise.resolve(),
-      sessionIds.length > 0 ? Participant.deleteMany({ session: { $in: sessionIds } }) : Promise.resolve(),
-      Result.deleteMany({ quiz: quiz._id }),
+      answerConditions.length > 0
+        ? Answer.deleteMany({ $or: answerConditions })
+        : Promise.resolve(),
+      sessionIds.length > 0
+        ? Participant.deleteMany({ session: { $in: sessionIds } })
+        : Promise.resolve(),
+      Result.deleteMany({ $or: resultConditions }),
       Session.deleteMany({ quiz: quiz._id }),
       Question.deleteMany({ quiz: quiz._id }),
       Quiz.deleteOne({ _id: quiz._id }),
     ]);
 
     return res.status(200).json({
-      message: 'Quiz and its associated sessions and results were deleted.',
+      message: 'Quiz and all its questions, options, answers, explanations, sessions, and results were deleted.',
     });
   } catch (err) {
     return next(err);

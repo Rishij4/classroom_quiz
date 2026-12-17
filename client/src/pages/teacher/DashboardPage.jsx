@@ -476,7 +476,7 @@ export default function DashboardPage() {
         title="Delete Quiz?"
         message={
           quizToDelete
-            ? `Are you sure you want to delete "${quizToDelete.title}"? This will permanently remove the quiz, all its questions, past sessions, and student results.`
+            ? `Are you sure you want to delete "${quizToDelete.title}"? This will permanently remove the quiz, all its questions, options, answer keys, explanations, past sessions, student responses, and results from the database.`
             : ''
         }
         confirmLabel="Delete Quiz"
