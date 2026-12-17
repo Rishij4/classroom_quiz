@@ -39,7 +39,7 @@ function removeParticipantSocket(participantId, socketId) {
 export function initSocketServer(httpServer) {
   const io = new Server(httpServer, {
     cors: {
-      origin: env.CLIENT_ORIGIN,
+      origin: env.CLIENT_ORIGINS,
       credentials: true,
     },
   });
