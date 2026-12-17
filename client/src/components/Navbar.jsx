@@ -5,14 +5,15 @@ export default function Navbar() {
   const { teacher, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const isTeacherRoute = location.pathname.startsWith('/teacher');
+  const isStudentPortalRoute =
+    location.pathname.startsWith('/join') || location.pathname.startsWith('/play');
 
   function handleLogout() {
     logout();
     navigate('/teacher/login');
   }
 
-  if (!isTeacherRoute) {
+  if (isStudentPortalRoute) {
     return (
       <header className="navbar">
         <div className="navbar-inner">
@@ -29,14 +30,14 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to={isAuthenticated ? '/teacher/dashboard' : '/teacher/login'} className="brand">
+        <Link to={isAuthenticated ? '/teacher/dashboard' : '/'} className="brand">
           <span className="brand-badge">CQ</span>
           <span>Classroom Quiz</span>
         </Link>
 
         <nav className="nav-actions">
           <Link to="/join" className="btn btn-secondary btn-sm">
-            Student Join Room
+            Join Quiz
           </Link>
           {isAuthenticated ? (
             <>
@@ -53,12 +54,14 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/teacher/login" className="btn btn-secondary btn-sm">
+              <Link to="/teacher/login" className="btn btn-primary btn-sm">
                 Teacher Login
               </Link>
-              <Link to="/teacher/register" className="btn btn-primary btn-sm">
-                Register
-              </Link>
+              {location.pathname.startsWith('/teacher') && (
+                <Link to="/teacher/register" className="btn btn-secondary btn-sm">
+                  Register
+                </Link>
+              )}
             </>
           )}
         </nav>

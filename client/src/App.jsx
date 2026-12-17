@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import HomePage from './pages/HomePage.jsx';
 import JoinPage from './pages/student/JoinPage.jsx';
 import StudentQuizPage from './pages/student/StudentQuizPage.jsx';
 import DashboardPage from './pages/teacher/DashboardPage.jsx';
@@ -19,7 +20,7 @@ export default function App() {
         <div className="app-shell">
           <Navbar />
           <Routes>
-            <Route path="/" element={<JoinPage />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/join" element={<JoinPage />} />
             <Route path="/play" element={<StudentQuizPage />} />
 
